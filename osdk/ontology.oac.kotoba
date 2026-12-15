@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-ecu
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.ecumarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-ecu")
+  (:iri-base "https://itonami.cloud/ns/ecu-market-entry-compliance#")
+
+  (class :ecu-market-entry-compliance/JurisdictionAssessment
+    (:extends [:kotoba/Resource])
+    (:implements [:ecu-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :ecu-market-entry-compliance/assessmentId)
+    (:required [:ecu-market-entry-compliance/assessmentId :ecu-market-entry-compliance/iso3166Code :ecu-market-entry-compliance/jurisdictionName :ecu-market-entry-compliance/regulatoryBody :ecu-market-entry-compliance/assessmentTimestamp :ecu-market-entry-compliance/isCurrent])
+    (:invariant "For all MarketEntryProposal where proposedAction is in {filing/draft, filing/submit}: governorVerdict must not be approved without explicit")
+    (:meaning "Enforces that no Market-Entry-LLM proposal is auto-committed for filing/draft or filing/submit actions regardless of confidence score."))
+
+  (class :ecu-market-entry-compliance/ProcurementRegistration
+    (:extends [:kotoba/Resource])
+    (:implements [:ecu-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :ecu-market-entry-compliance/registrationId)
+    (:required [:ecu-market-entry-compliance/registrationId :ecu-market-entry-compliance/trackType :ecu-market-entry-compliance/rucNumber :ecu-market-entry-compliance/registrationStatus :ecu-market-entry-compliance/submittedAt :ecu-market-entry-compliance/approvedAt :ecu-market-entry-compliance/localContentScore :ecu-market-entry-compliance/assessmentId])
+    (:invariant "For all ComplianceGovernorRule where isHardViolation is true: no action may bypass or waive the rule evaluation.")
+    (:meaning "Ensures that hard-violation governor rules cannot be overridden by human approvers."))
+
+  (class :ecu-market-entry-compliance/TaxFilingRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:ecu-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :ecu-market-entry-compliance/filingId)
+    (:required [:ecu-market-entry-compliance/filingId :ecu-market-entry-compliance/filingType :ecu-market-entry-compliance/filingStatus :ecu-market-entry-compliance/amountDue :ecu-market-entry-compliance/dueDate :ecu-market-entry-compliance/filedAt :ecu-market-entry-compliance/registrationId])
+    (:invariant "For all ComplianceGovernorRule: there must exist at least one RegulatorySpecBasis linked via specBasisGroundsGovernorRule.")
+    (:meaning "Guarantees that every governor rule is traceable to at least one regulatory spec-basis entry."))
+
+  (class :ecu-market-entry-compliance/ComplianceGovernorRule
+    (:extends [:kotoba/Resource])
+    (:implements [:ecu-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :ecu-market-entry-compliance/ruleId)
+    (:required [:ecu-market-entry-compliance/ruleId :ecu-market-entry-compliance/ruleCategory :ecu-market-entry-compliance/isHardViolation :ecu-market-entry-compliance/severity :ecu-market-entry-compliance/sourceAuthority :ecu-market-entry-compliance/lastModified :ecu-market-entry-compliance/specId])
+    (:invariant "For all ProcurementRegistration: trackType must be exactly one of {national, foreign, private-sector-contractor}.")
+    (:meaning "Ensures a single ProcurementRegistration belongs to exactly one track type."))
+
+  (class :ecu-market-entry-compliance/MarketEntryProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:ecu-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :ecu-market-entry-compliance/proposalId)
+    (:required [:ecu-market-entry-compliance/proposalId :ecu-market-entry-compliance/operatorBlueprintId :ecu-market-entry-compliance/confidenceScore :ecu-market-entry-compliance/governorVerdict :ecu-market-entry-compliance/proposedAction :ecu-market-entry-compliance/generatedAt :ecu-market-entry-compliance/ruleId])
+    (:invariant "For all TaxFilingRecord where filingStatus is not acknowledged: dueDate must be a valid future or past timestamp.")
+    (:meaning "Enforces that tax filings are tracked against their due dates for compliance monitoring."))
+
+  (class :ecu-market-entry-compliance/RegulatorySpecBasis
+    (:extends [:kotoba/Resource])
+    (:implements [:ecu-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :ecu-market-entry-compliance/specId)
+    (:required [:ecu-market-entry-compliance/specId :ecu-market-entry-compliance/authorityCode :ecu-market-entry-compliance/regulationName :ecu-market-entry-compliance/requirementText :ecu-market-entry-compliance/effectiveDate :ecu-market-entry-compliance/isMandatory :ecu-market-entry-compliance/proposalId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An entry in the official spec-basis catalog encoding Ecuadorian regulatory requirements from authorities such as SCVS, SRI, and SERCOP."))
+
+  (relation :ecu-market-entry-compliance/jurisdictionAssessesRegistration
+    (:from :ecu-market-entry-compliance/JurisdictionAssessment)
+    (:to :ecu-market-entry-compliance/ProcurementRegistration)
+    (:foreign-key :ecu-market-entry-compliance/assessmentId))
+
+  (relation :ecu-market-entry-compliance/registrationRequiresTaxFiling
+    (:from :ecu-market-entry-compliance/ProcurementRegistration)
+    (:to :ecu-market-entry-compliance/TaxFilingRecord)
+    (:foreign-key :ecu-market-entry-compliance/registrationId))
+
+  (relation :ecu-market-entry-compliance/governorRuleEvaluatesProposal
+    (:from :ecu-market-entry-compliance/ComplianceGovernorRule)
+    (:to :ecu-market-entry-compliance/MarketEntryProposal)
+    (:foreign-key :ecu-market-entry-compliance/ruleId))
+
+  (relation :ecu-market-entry-compliance/proposalReferencesSpecBasis
+    (:from :ecu-market-entry-compliance/MarketEntryProposal)
+    (:to :ecu-market-entry-compliance/RegulatorySpecBasis)
+    (:foreign-key :ecu-market-entry-compliance/proposalId))
+
+  (relation :ecu-market-entry-compliance/specBasisGroundsGovernorRule
+    (:from :ecu-market-entry-compliance/RegulatorySpecBasis)
+    (:to :ecu-market-entry-compliance/ComplianceGovernorRule)
+    (:foreign-key :ecu-market-entry-compliance/specId))
+
+  (action :ecu-market-entry-compliance/evaluate-jurisdiction-requirements
+    (:target :ecu-market-entry-compliance/JurisdictionAssessment)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger the Market-Entry Compliance Governor to produce or refresh a jurisdiction assessment for a given Ecuadorian subdivision."))
+
+  (action :ecu-market-entry-compliance/submit-procurement-registration
+    (:target :ecu-market-entry-compliance/ProcurementRegistration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submit a provider registration to the SOCE e-procurement portal for the appropriate track (national, foreign, or private-sector-contractor)."))
+
+  (action :ecu-market-entry-compliance/draft-tax-filing
+    (:target :ecu-market-entry-compliance/TaxFilingRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a draft tax filing record for SRI submission, never auto-committing regardless of confidence."))
+
+  (action :ecu-market-entry-compliance/approve-governor-rule
+    (:target :ecu-market-entry-compliance/ComplianceGovernorRule)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Approve or activate a compliance governor rule after human review of its spec-basis grounding."))
+
+  (action :ecu-market-entry-compliance/generate-market-entry-proposal
+    (:target :ecu-market-entry-compliance/MarketEntryProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Invoke the Market-Entry-LLM to produce a new compliance proposal for a specific market-entry action."))
+
+  (action :ecu-market-entry-compliance/update-regulatory-spec-basis
+    (:target :ecu-market-entry-compliance/RegulatorySpecBasis)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add or revise an entry in the official spec-basis catalog reflecting new or amended Ecuadorian regulations."))
+
+)
