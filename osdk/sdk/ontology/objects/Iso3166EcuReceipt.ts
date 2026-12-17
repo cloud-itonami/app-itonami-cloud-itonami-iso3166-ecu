@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProcurementRegistration } from './ProcurementRegistration.js';
+import type { Iso3166EcuSchemeEntry } from './Iso3166EcuSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace TaxFilingRecord {
+export namespace Iso3166EcuReceipt {
   export type PropertyKeys =
-    | 'amountDue'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dueDate'
     | 'egressPermitted'
     | 'executionMode'
-    | 'filedAt'
-    | 'filingId'
-    | 'filingStatus'
-    | 'filingType'
     | 'governanceStatus'
-    | 'registrationId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly registration: $SingleLinkAccessor<ProcurementRegistration>;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166EcuSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AmountDue'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly amountDue: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DueDate'
-     */
-    readonly dueDate: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -69,39 +64,45 @@ export namespace TaxFilingRecord {
     /**
      *   property status: active
      *
-     *   display name: 'FiledAt'
-     */
-    readonly filedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FilingId'
-     */
-    readonly filingId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'FilingStatus'
-     */
-    readonly filingStatus: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'FilingType'
-     */
-    readonly filingType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registrationId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ReceiptId'
+     */
+    readonly receiptId: $PropType['string'];
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RootCid'
+     */
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,38 +115,44 @@ export namespace TaxFilingRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<TaxFilingRecord, TaxFilingRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166EcuReceipt, Iso3166EcuReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TaxFilingRecord.Props = keyof TaxFilingRecord.Props,
-  > = $Osdk.Instance<TaxFilingRecord, OPTIONS, K>;
+    K extends keyof Iso3166EcuReceipt.Props = keyof Iso3166EcuReceipt.Props,
+  > = $Osdk.Instance<Iso3166EcuReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof TaxFilingRecord.Props = keyof TaxFilingRecord.Props,
+    K extends keyof Iso3166EcuReceipt.Props = keyof Iso3166EcuReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface TaxFilingRecord extends $ObjectTypeDefinition {
+export interface Iso3166EcuReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'TaxFilingRecord';
-  primaryKeyApiName: 'filingId';
+  apiName: 'Iso3166EcuReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: TaxFilingRecord.ObjectSet;
-    props: TaxFilingRecord.Props;
-    linksType: TaxFilingRecord.Links;
-    strictProps: TaxFilingRecord.StrictProps;
-    requiredProps: 'filingId';
-    apiName: 'TaxFilingRecord';
-    description: 'A record of a tax-related filing obligation or submission to the Ecuadorian tax authority (SRI), including RUC registration and periodic declarations.';
-    displayName: 'Tax Filing Record';
+    objectSet: Iso3166EcuReceipt.ObjectSet;
+    props: Iso3166EcuReceipt.Props;
+    linksType: Iso3166EcuReceipt.Links;
+    strictProps: Iso3166EcuReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166EcuReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-ECU.';
+    displayName: 'ISO3166-ECU Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +160,30 @@ export interface TaxFilingRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      registration: $ObjectMetadata.Link<ProcurementRegistration, false>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166EcuSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'filingId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AmountDue'
+       *   display name: 'CanonicalTargetId'
        */
-      amountDue: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DueDate'
-       */
-      dueDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -198,39 +199,45 @@ export interface TaxFilingRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FiledAt'
-       */
-      filedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FilingId'
-       */
-      filingId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FilingStatus'
-       */
-      filingStatus: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'FilingType'
-       */
-      filingType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationId'
+       *   display name: 'OntologyVerificationState'
        */
-      registrationId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ReceiptId'
+       */
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RootCid'
+       */
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -243,22 +250,28 @@ export interface TaxFilingRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.TaxFilingRecord';
+    rid: 'ri.Iso3166EcuReceipt';
     status: 'ACTIVE';
-    titleProperty: 'filingId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const TaxFilingRecord = {
+export const Iso3166EcuReceipt = {
   type: 'object',
-  apiName: 'TaxFilingRecord',
+  apiName: 'Iso3166EcuReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'filingId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.TaxFilingRecord',
+    rid: 'ri.Iso3166EcuReceipt',
   },
-} satisfies TaxFilingRecord & { internalDoNotUseMetadata: { rid: string } } as TaxFilingRecord;
+} satisfies Iso3166EcuReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166EcuReceipt;

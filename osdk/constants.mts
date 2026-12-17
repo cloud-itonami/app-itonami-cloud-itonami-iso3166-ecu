@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-iso3166-ecu" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-iso3166--v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.ecumarketentrycompliance" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.iso3166ecu" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIso3166Ecu" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Ecuador Market-Entry Compliance Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for an independent public-sector market-entry compliance service covering Ecuadorian procurement registration, tax authority filings, and jurisdictional governance for ISO 3166 ECU." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/ecu-market-entry-compliance-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISO3166-ECU Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISO3166-ECU: cloud-itonami-iso3166-ecu" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.KuniChiikiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "iso3166EcuToRepositoryAnchor",
+    "fromObject": "Iso3166EcuSchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "iso3166EcuToCanonicalParent",
+    "fromObject": "Iso3166EcuSchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 7 as const;
+export const SDK_PACKAGE_NAME = "@itonami/iso3166-ecu-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,37 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "JurisdictionAssessment": "assessmentId",
-  "ProcurementRegistration": "registrationId",
-  "TaxFilingRecord": "filingId",
-  "ComplianceGovernorRule": "ruleId",
-  "MarketEntryProposal": "proposalId",
-  "RegulatorySpecBasis": "specId"
+  "Iso3166EcuSchemeEntry": "schemeEntryId",
+  "Iso3166EcuConceptNode": "conceptNodeId",
+  "Iso3166EcuCrosswalkEdge": "crosswalkEdgeId",
+  "Iso3166EcuReceipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "evaluate-jurisdiction-requirements": {
-    "objectType": "JurisdictionAssessment",
-    "primaryKey": "assessmentId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Iso3166EcuSchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "submit-procurement-registration": {
-    "objectType": "ProcurementRegistration",
-    "primaryKey": "registrationId"
+  "register-concept-node": {
+    "objectType": "Iso3166EcuConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "draft-tax-filing": {
-    "objectType": "TaxFilingRecord",
-    "primaryKey": "filingId"
-  },
-  "approve-governor-rule": {
-    "objectType": "ComplianceGovernorRule",
-    "primaryKey": "ruleId"
-  },
-  "generate-market-entry-proposal": {
-    "objectType": "MarketEntryProposal",
-    "primaryKey": "proposalId"
-  },
-  "update-regulatory-spec-basis": {
-    "objectType": "RegulatorySpecBasis",
-    "primaryKey": "specId"
+  "record-crosswalk-edge": {
+    "objectType": "Iso3166EcuCrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

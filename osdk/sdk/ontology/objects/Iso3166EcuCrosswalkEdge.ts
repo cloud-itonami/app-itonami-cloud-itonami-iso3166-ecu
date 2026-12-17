@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { MarketEntryProposal } from './MarketEntryProposal.js';
-import type { ComplianceGovernorRule } from './ComplianceGovernorRule.js';
+import type { Iso3166EcuConceptNode } from './Iso3166EcuConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace RegulatorySpecBasis {
+export namespace Iso3166EcuCrosswalkEdge {
   export type PropertyKeys =
-    | 'authorityCode'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'effectiveDate'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMandatory'
-    | 'proposalId'
-    | 'regulationName'
-    | 'requirementText'
-    | 'specId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly derivedRules: ComplianceGovernorRule.ObjectSet;
-    readonly referencingProposals: $SingleLinkAccessor<MarketEntryProposal>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166EcuConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AuthorityCode'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly authorityCode: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,9 +58,9 @@ export namespace RegulatorySpecBasis {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveDate'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly effectiveDate: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -77,33 +82,33 @@ export namespace RegulatorySpecBasis {
     /**
      *   property status: active
      *
-     *   display name: 'IsMandatory'
+     *   display name: 'MappingRelation'
      */
-    readonly isMandatory: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProposalId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly proposalId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegulationName'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly regulationName: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequirementText'
+     *   display name: 'TargetConceptCode'
      */
-    readonly requirementText: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SpecId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly specId: $PropType['string'];
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -119,35 +124,35 @@ export namespace RegulatorySpecBasis {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<RegulatorySpecBasis, RegulatorySpecBasis.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166EcuCrosswalkEdge, Iso3166EcuCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatorySpecBasis.Props = keyof RegulatorySpecBasis.Props,
-  > = $Osdk.Instance<RegulatorySpecBasis, OPTIONS, K>;
+    K extends keyof Iso3166EcuCrosswalkEdge.Props = keyof Iso3166EcuCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166EcuCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof RegulatorySpecBasis.Props = keyof RegulatorySpecBasis.Props,
+    K extends keyof Iso3166EcuCrosswalkEdge.Props = keyof Iso3166EcuCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface RegulatorySpecBasis extends $ObjectTypeDefinition {
+export interface Iso3166EcuCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'RegulatorySpecBasis';
-  primaryKeyApiName: 'specId';
+  apiName: 'Iso3166EcuCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: RegulatorySpecBasis.ObjectSet;
-    props: RegulatorySpecBasis.Props;
-    linksType: RegulatorySpecBasis.Links;
-    strictProps: RegulatorySpecBasis.StrictProps;
-    requiredProps: 'specId';
-    apiName: 'RegulatorySpecBasis';
-    description: 'An entry in the official spec-basis catalog encoding Ecuadorian regulatory requirements from authorities such as SCVS, SRI, and SERCOP.';
-    displayName: 'Regulatory Spec Basis';
+    objectSet: Iso3166EcuCrosswalkEdge.ObjectSet;
+    props: Iso3166EcuCrosswalkEdge.Props;
+    linksType: Iso3166EcuCrosswalkEdge.Links;
+    strictProps: Iso3166EcuCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166EcuCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-ECU concepts to external registries.';
+    displayName: 'ISO3166-ECU Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,30 @@ export interface RegulatorySpecBasis extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      derivedRules: $ObjectMetadata.Link<ComplianceGovernorRule, true>;
-      referencingProposals: $ObjectMetadata.Link<MarketEntryProposal, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166EcuConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'specId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AuthorityCode'
+       *   display name: 'CanonicalTargetId'
        */
-      authorityCode: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -183,9 +193,9 @@ export interface RegulatorySpecBasis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveDate'
+       *   display name: 'CrosswalkEdgeId'
        */
-      effectiveDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -207,33 +217,33 @@ export interface RegulatorySpecBasis extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMandatory'
+       *   display name: 'MappingRelation'
        */
-      isMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProposalId'
+       *   display name: 'OntologyVerificationState'
        */
-      proposalId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegulationName'
+       *   display name: 'RepositoryAnchorId'
        */
-      regulationName: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequirementText'
+       *   display name: 'TargetConceptCode'
        */
-      requirementText: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SpecId'
+       *   display name: 'TargetSchemeCode'
        */
-      specId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -247,21 +257,21 @@ export interface RegulatorySpecBasis extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.RegulatorySpecBasis';
+    rid: 'ri.Iso3166EcuCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'specId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const RegulatorySpecBasis = {
+export const Iso3166EcuCrosswalkEdge = {
   type: 'object',
-  apiName: 'RegulatorySpecBasis',
+  apiName: 'Iso3166EcuCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'specId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.RegulatorySpecBasis',
+    rid: 'ri.Iso3166EcuCrosswalkEdge',
   },
-} satisfies RegulatorySpecBasis & { internalDoNotUseMetadata: { rid: string } } as RegulatorySpecBasis;
+} satisfies Iso3166EcuCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166EcuCrosswalkEdge;
