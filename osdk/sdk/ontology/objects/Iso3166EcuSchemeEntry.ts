@@ -1,8 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { JurisdictionAssessment } from './JurisdictionAssessment.js';
-import type { TaxFilingRecord } from './TaxFilingRecord.js';
+import type { Iso3166EcuConceptNode } from './Iso3166EcuConceptNode.js';
+import type { Iso3166EcuReceipt } from './Iso3166EcuReceipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,41 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProcurementRegistration {
+export namespace Iso3166EcuSchemeEntry {
   export type PropertyKeys =
-    | 'approvedAt'
-    | 'assessmentId'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'localContentScore'
-    | 'registrationId'
-    | 'registrationStatus'
-    | 'rucNumber'
-    | 'submittedAt'
-    | 'trackType'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly assessments: $SingleLinkAccessor<JurisdictionAssessment>;
-    readonly filingRecords: TaxFilingRecord.ObjectSet;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Iso3166EcuConceptNode.ObjectSet;
+    readonly persistenceReceipts: Iso3166EcuReceipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovedAt'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly approvedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AssessmentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly assessmentId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -78,39 +88,33 @@ export namespace ProcurementRegistration {
     /**
      *   property status: active
      *
-     *   display name: 'LocalContentScore'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly localContentScore: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly registrationId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistrationStatus'
+     *   display name: 'RevisionLabel'
      */
-    readonly registrationStatus: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RucNumber'
+     *   display name: 'SchemeCode'
      */
-    readonly rucNumber: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmittedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly submittedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TrackType'
-     */
-    readonly trackType: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -126,35 +130,35 @@ export namespace ProcurementRegistration {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProcurementRegistration, ProcurementRegistration.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166EcuSchemeEntry, Iso3166EcuSchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcurementRegistration.Props = keyof ProcurementRegistration.Props,
-  > = $Osdk.Instance<ProcurementRegistration, OPTIONS, K>;
+    K extends keyof Iso3166EcuSchemeEntry.Props = keyof Iso3166EcuSchemeEntry.Props,
+  > = $Osdk.Instance<Iso3166EcuSchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProcurementRegistration.Props = keyof ProcurementRegistration.Props,
+    K extends keyof Iso3166EcuSchemeEntry.Props = keyof Iso3166EcuSchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProcurementRegistration extends $ObjectTypeDefinition {
+export interface Iso3166EcuSchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProcurementRegistration';
-  primaryKeyApiName: 'registrationId';
+  apiName: 'Iso3166EcuSchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProcurementRegistration.ObjectSet;
-    props: ProcurementRegistration.Props;
-    linksType: ProcurementRegistration.Links;
-    strictProps: ProcurementRegistration.StrictProps;
-    requiredProps: 'registrationId';
-    apiName: 'ProcurementRegistration';
-    description: 'A registration record for a provider on the Ecuadorian public-procurement portal (SOCE), covering national, foreign, or private-sector-contractor tracks.';
-    displayName: 'Procurement Registration';
+    objectSet: Iso3166EcuSchemeEntry.ObjectSet;
+    props: Iso3166EcuSchemeEntry.Props;
+    linksType: Iso3166EcuSchemeEntry.Links;
+    strictProps: Iso3166EcuSchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Iso3166EcuSchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISO3166-ECU).';
+    displayName: 'ISO3166-ECU Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,31 +166,39 @@ export interface ProcurementRegistration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      assessments: $ObjectMetadata.Link<JurisdictionAssessment, false>;
-      filingRecords: $ObjectMetadata.Link<TaxFilingRecord, true>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Iso3166EcuConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Iso3166EcuReceipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'registrationId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovedAt'
+       *   display name: 'CanonicalParentScheme'
        */
-      approvedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AssessmentId'
+       *   display name: 'CanonicalTargetId'
        */
-      assessmentId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,39 +226,33 @@ export interface ProcurementRegistration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LocalContentScore'
+       *   display name: 'OntologyVerificationState'
        */
-      localContentScore: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationId'
+       *   display name: 'RepositoryAnchorId'
        */
-      registrationId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistrationStatus'
+       *   display name: 'RevisionLabel'
        */
-      registrationStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RucNumber'
+       *   display name: 'SchemeCode'
        */
-      rucNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmittedAt'
+       *   display name: 'SchemeEntryId'
        */
-      submittedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TrackType'
-       */
-      trackType: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -260,21 +266,21 @@ export interface ProcurementRegistration extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProcurementRegistration';
+    rid: 'ri.Iso3166EcuSchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'registrationId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProcurementRegistration = {
+export const Iso3166EcuSchemeEntry = {
   type: 'object',
-  apiName: 'ProcurementRegistration',
+  apiName: 'Iso3166EcuSchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'registrationId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProcurementRegistration',
+    rid: 'ri.Iso3166EcuSchemeEntry',
   },
-} satisfies ProcurementRegistration & { internalDoNotUseMetadata: { rid: string } } as ProcurementRegistration;
+} satisfies Iso3166EcuSchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Iso3166EcuSchemeEntry;
